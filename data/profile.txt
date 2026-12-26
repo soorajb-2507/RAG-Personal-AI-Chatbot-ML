@@ -1,0 +1,42 @@
+========================================
+PERSONAL PROFILE AND RESUME INFORMATION
+========================================
+
+Candidate Name: Sameer Sharma
+Title: Aspiring Machine Learning Engineer & AI Researcher
+Email: sameer.sharma.dev@example.com
+GitHub: https://github.com/sameersharma-ai
+LinkedIn: https://linkedin.com/in/sameer-sharma-ml
+Location: New Delhi, India
+
+Summary:
+Motivated Computer Science graduate student with a specialization in Artificial Intelligence and Machine Learning. Passionate about developing scalable NLP systems, Retrieval-Augmented Generation (RAG) pipelines, and intelligent retrieval architectures. Strong foundations in statistical learning, deep learning, vector databases, and Python software engineering.
+
+Education:
+- Master of Technology (M.Tech) in Computer Science and Engineering (Specialization: Artificial Intelligence)
+  Institution: National Institute of Technology (NIT)
+  Duration: 2024 - Present
+  Current CGPA: 8.9 / 10.0
+  Core Coursework: Natural Language Processing, Deep Learning, Statistical Machine Learning, Information Retrieval, Optimization Techniques.
+
+- Bachelor of Technology (B.Tech) in Computer Science and Engineering
+  Institution: Delhi Technological University (DTU)
+  Duration: 2020 - 2024
+  Graduated with First Class Distinction (CGPA: 8.6 / 10.0)
+
+Technical Skills:
+- Programming Languages: Python (Proficient), C++, SQL, Bash scripting.
+- Machine Learning & Deep Learning: PyTorch, TensorFlow, Scikit-learn, Hugging Face Transformers, Sentence-Transformers, XGBoost, LightGBM.
+- NLP & Information Retrieval: Vector Search (FAISS, ChromaDB), BM25, TF-IDF, NLTK, spaCy, Tokenizers, Prompt Engineering, LangChain basics.
+- Data Engineering & Tools: Pandas, NumPy, Matplotlib, Seaborn, Git, Docker, Jupyter Lab/Notebook.
+- Cloud & Systems: Linux environment, Google Colab Pro, local GPU model deployment (CUDA).
+
+Certifications & Achievements:
+- DeepLearning.AI Natural Language Processing Specialization (Coursera, 2024)
+- Stanford Online Machine Learning Specialization by Andrew Ng (2023)
+- Secured Rank 142 in National Level AI Hackathon (2024) for building an automated document summarizer.
+- Finalist in University Smart Campus Hackathon for AI-driven energy optimization.
+
+Languages Spoken:
+- English (Fluent / Professional Working Proficiency)
+- Hindi (Native)

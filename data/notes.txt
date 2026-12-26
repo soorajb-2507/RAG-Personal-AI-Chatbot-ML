@@ -1,0 +1,58 @@
+========================================
+PERSONAL STUDY AND RESEARCH NOTES: NLP & RAG
+========================================
+
+Topic 1: Fundamentals of Retrieval-Augmented Generation (RAG)
+-------------------------------------------------------------
+- Definition: RAG is an architectural framework that enhances Large Language Model (LLM) capabilities by dynamically retrieving relevant facts and context from external knowledge repositories before generating a response.
+- Motivation:
+  1. Reduces parametric hallucination: Standard LLMs generate outputs based solely on static parameters acquired during pre-training. RAG anchors responses in authoritative external sources.
+  2. Solves data staleness: Allows real-time integration of updated information without expensive continuous model fine-tuning.
+  3. Domain specialization: Enables querying private, sensitive, or enterprise-specific documents while keeping data ownership local.
+  4. Explainability & Provenance: Enables explicit source attribution by tracking which specific document chunks were retrieved to compose the answer.
+
+
+Topic 2: Dense Semantic Embeddings vs. Lexical Matching
+-------------------------------------------------------
+- Lexical Retrieval (e.g., TF-IDF, BM25):
+  * Relies on exact term frequency and inverse document frequency matching.
+  * Fast and computationally cheap.
+  * Limitation: Vocabulary Mismatch Problem. If a user asks "What computational experiments have I conducted?", TF-IDF fails to match a document discussing "machine learning projects" due to distinct surface tokens.
+- Dense Semantic Retrieval (e.g., Sentence Transformers):
+  * Maps natural language sentences into a continuous vector space (e.g., 384 dimensions for all-MiniLM-L6-v2) where semantically similar phrases are located close to each other.
+  * Utilizes bi-encoders pre-trained on contrastive learning objectives (e.g., MultipleNegativesRankingLoss).
+  * Captures synonyms, contextual nuances, and conceptual analogies regardless of superficial phrasing differences.
+
+
+Topic 3: Vector Indexing and Similarity Search with FAISS
+---------------------------------------------------------
+- FAISS (Facebook AI Similarity Search) is an open-source library optimized for high-density vector clustering and similarity search.
+- Distance Metrics:
+  * L2 Distance (Euclidean): Measures straight-line distance between vectors. Lower value means higher similarity.
+  * Inner Product (Dot Product): For L2-normalized vectors (unit length), the inner product is mathematically identical to Cosine Similarity.
+- Formula: Cosine Similarity = (A . B) / (||A|| * ||B||).
+- Index Types:
+  * IndexFlatIP: Exact brute-force inner product search. Ideal for small to medium local datasets (< 100k chunks) where 100% recall is prioritized without quantization loss.
+  * IndexIVFFlat / IndexHNSW: Approximate Nearest Neighbor (ANN) indexing for scaling to millions of dense vectors with sub-linear search time.
+
+
+Topic 4: Evaluation Metrics in Information Retrieval (IR)
+----------------------------------------------------------
+Why not standard Classification Accuracy? In retrieval, we rank an arbitrary set of documents from a large corpus for variable queries. Ranking quality and position matter.
+
+Key IR Metrics:
+1. Precision@K = (Number of relevant chunks in Top-K) / K
+   Measures the purity of the top-K retrieved context window.
+2. Recall@K = (Number of relevant chunks in Top-K) / (Total relevant chunks in knowledge base)
+   Measures how thoroughly the system captured all relevant evidence.
+3. Hit Rate@K (Success@K) = 1 if at least one relevant document is found within Top-K, otherwise 0.
+   Measures whether the user receives any useful answer in the top results.
+4. Mean Reciprocal Rank (MRR) = (1 / |Q|) * Sum(1 / rank_i), where rank_i is the rank of the first relevant document for query i.
+   Penalizes the system heavily if the most relevant chunk is ranked lower down the retrieved list.
+
+
+Topic 5: Chunking Strategies and Context Window Trade-offs
+----------------------------------------------------------
+- Why chunk? Embeddings have fixed token limits (e.g., 256–512 tokens for MiniLM). Averaging vectors across an entire multi-page document washes out specific details.
+- Chunk Size: Typically 300 to 500 tokens. Smaller chunks are granular and highly specific, whereas larger chunks provide richer context to the LLM.
+- Chunk Overlap: Typically 10-20% (e.g., 50-100 tokens). Crucial to prevent splitting continuous concepts, named entities, or numerical figures across rigid chunk boundaries.

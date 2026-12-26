@@ -1,0 +1,62 @@
+========================================
+ACADEMIC AND PERSONAL MACHINE LEARNING PROJECTS
+========================================
+
+Project 1: Student Dropout Prediction and Early Warning System
+--------------------------------------------------------------
+- Domain: Educational Data Mining & Predictive Modeling
+- Objective: Build a supervised machine learning pipeline to identify university students at risk of academic dropout before mid-term evaluations.
+- Dataset: Real-world higher education dataset with 4,424 student records, comprising 36 demographic, socio-economic, and academic performance features.
+- Tech Stack: Python, Scikit-learn, XGBoost, LightGBM, Pandas, Seaborn, SHAP (SHapley Additive exPlanations).
+- Methodology:
+  * Handled class imbalance using SMOTE (Synthetic Minority Over-sampling Technique).
+  * Performed exploratory feature correlation analysis and recursive feature elimination (RFE).
+  * Evaluated Multiple Classifiers: Logistic Regression, Random Forest, Gradient Boosting, and XGBoost.
+  * Interpreted model feature attributions using SHAP TreeExplainer.
+- Results & Metrics:
+  * Best Model: Tuned XGBoost Classifier.
+  * Accuracy: 89.4%
+  * F1-Score (Macro): 0.87
+  * ROC-AUC: 0.93
+  * Key findings indicated that first-semester curricular units approved and tuition fee status were the strongest predictors of student persistence.
+
+
+Project 2: RAG-Based Personal Knowledge Assistant
+-------------------------------------------------
+- Domain: Information Retrieval & Natural Language Processing
+- Objective: Design and implement a local, privacy-preserving Retrieval-Augmented Generation (RAG) system for querying personal notes, research papers, and resumes.
+- Tech Stack: Python, PyTorch, Hugging Face Transformers, Sentence-Transformers (all-MiniLM-L6-v2), FAISS, Scikit-learn (TF-IDF baseline), Jupyter Notebook.
+- Methodology:
+  * Built an end-to-end document parsing and text cleaning pipeline supporting multiple document formats.
+  * Implemented sliding-window text chunking with configurable overlap to preserve context boundaries.
+  * Generated 384-dimensional dense semantic embeddings using Sentence Transformers.
+  * Indexed document vectors in a FAISS Flat Inner Product index with L2 normalization for fast cosine similarity search.
+  * Grounded an open-source Seq2Seq language model on retrieved document context to eliminate factual hallucinations.
+  * Formulated a comprehensive Information Retrieval evaluation framework measuring Precision@K, Recall@K, Hit Rate@K, and Mean Reciprocal Rank (MRR).
+- Results & Metrics:
+  * FAISS semantic retrieval achieved an MRR of 0.95 and Hit Rate@3 of 100%, significantly outperforming the lexical TF-IDF baseline.
+  * Successfully constrained LLM answers strictly to personal knowledge base boundaries.
+
+
+Project 3: Chest X-Ray Pneumonia Detection using Deep Convolutional Neural Networks
+-----------------------------------------------------------------------------------
+- Domain: Medical Image Analysis & Computer Vision
+- Objective: Train an automated diagnostic classifier to distinguish between normal chest radiographs and bacterial/viral pneumonia cases.
+- Dataset: Chest X-Ray Images (Pneumonia) dataset containing 5,856 verified anterior-posterior chest radiograph scans.
+- Tech Stack: Python, PyTorch, Torchvision, Transfer Learning (ResNet-50, DenseNet-121), OpenCV, Albumentations.
+- Methodology:
+  * Applied spatial data augmentation (random rotations, affine transformations, color jitter) to mitigate overfitting.
+  * Leveraged ImageNet pre-trained backbones with customized dense classification heads and dropout regularization.
+  * Optimized using AdamW optimizer with Cosine Annealing Learning Rate scheduling.
+  * Visualized model attention maps using Grad-CAM to confirm model focus on pulmonary opacities.
+- Results & Metrics:
+  * DenseNet-121 achieved an overall Test Accuracy of 92.8% and Sensitivity (Recall for Pneumonia) of 96.2%, reducing false negatives in critical screening.
+
+
+Project 4: Multilingual Customer Sentiment and Aspect Extraction Pipeline
+-------------------------------------------------------------------------
+- Domain: NLP & Sentiment Analysis
+- Objective: Develop an aspect-based sentiment analysis model for customer e-commerce reviews across English and Hindi texts.
+- Tech Stack: Python, Hugging Face Transformers (XLM-RoBERTa), PyTorch, NLTK, FastText.
+- Results & Metrics:
+  * Micro F1-Score of 86.3% across 5 product aspect categories (Quality, Price, Delivery, Packaging, Customer Support).
